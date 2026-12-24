@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAMPIR — Rekomendasi Tempat Makan & Nongkrong di Purwokerto</title>
+  <meta name="description" content="MAMPIR membantu kamu menemukan tempat makan dan nongkrong di Purwokerto dan sekitarnya sesuai budget." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <!-- Pratinjau saat link dibagikan. Setelah di-deploy, ganti og:image dengan alamat lengkap (https://...) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MAMPIR — Makan, Ampir, Pilih, dan Rekomendasi" />
+  <meta property="og:description" content="Temukan tempat makan dan nongkrong di Purwokerto yang pas di kantong." />
+  <meta property="og:image" content="https://mampirprivacy.netlify.app/assets/banner.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!--
+    BAHAN di folder assets/:
+      icon.png        512 x 512
+      banner.png      banner 16:9 (pratinjau saat link dibagikan)
+      hp-1.jpg s/d hp-8.jpg               screenshot HP
+      tablet-1.jpg s/d tablet-8.jpg       screenshot tablet
+    Video : isi LINK_YOUTUBE di bagian bawah file ini.
+  -->
+
+  <style>
+    :root {
+      --bg: #FBF3E4; --surface: #FFFCF6; --border: #EBD9BB;
+      --text: #1F2437; --text-soft: #5A5564;
+      --brown: #9C4A1F; --orange: #E98A2E;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 44px 0; }
+    h1 { font-size: 40px; letter-spacing: 2px; line-height: 1.2; }
+    h2 { font-size: 26px; text-align: center; margin-bottom: 20px; }
+    p { color: var(--text-soft); }
+    a { color: var(--brown); }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+    .hero { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 40px; padding: 48px 0 40px; }
+    .merek { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+    .icon { width: 56px; height: 56px; }
+    .merek b { display: block; font-size: 22px; letter-spacing: 2px; line-height: 1.2; }
+    .merek span { display: block; font-size: 13px; color: var(--brown); font-weight: 600; }
+    .hero h1 { letter-spacing: -.5px; }
+    .hero p { max-width: 500px; margin: 14px 0 26px; font-size: 17px; }
+    .badge {
+      display: inline-block; padding: 13px 28px; border-radius: 999px;
+      background: var(--brown); color: #FFF; font-weight: 700;
+    }
+    .aksi { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .tombol-web {
+      display: inline-block; padding: 11px 26px; border-radius: 999px; text-decoration: none;
+      border: 2px solid var(--brown); color: var(--brown); font-weight: 700;
+      transition: background .2s ease, color .2s ease;
+    }
+    .tombol-web:hover { background: var(--brown); color: #FFF; }
+    .pop .coba {
+      display: inline-block; margin-top: 10px; padding: 9px 22px; border-radius: 999px;
+      background: #FFF; color: var(--text); font-weight: 700; font-size: 14px;
+      text-decoration: none; pointer-events: auto;
+    }
+    .hp-bingkai {
+      justify-self: center; width: 260px; padding: 9px; border-radius: 34px;
+      background: var(--text); box-shadow: 0 24px 50px rgba(80, 45, 15, .22);
+    }
+    .hp-bingkai img { display: block; width: 100%; height: auto; border-radius: 26px; }
+
+    /* cara pakai */
+    .langkah { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; list-style: none; counter-reset: urut; }
+    .langkah li { counter-increment: urut; text-align: center; }
+    .langkah li::before {
+      content: counter(urut); display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%; background: var(--brown); color: #FFF; font-weight: 800;
+    }
+    .langkah h3 { font-size: 17px; margin: 10px 0 4px; }
+    .langkah p { font-size: 14px; margin-bottom: 14px; }
+    .langkah button {
+      width: 190px; padding: 6px; border-radius: 20px; cursor: zoom-in;
+      background: var(--surface); border: 1px solid var(--border); transition: transform .2s ease;
+    }
+    .langkah img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1600; border-radius: 14px; }
+    @media (hover: hover) { .langkah button:hover { transform: translateY(-4px); } }
+
+    /* wilayah dan tanya jawab */
+    .wilayah { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; max-width: 720px; margin: 0 auto; }
+    .wilayah li { padding: 9px 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-weight: 600; font-size: 14px; }
+    .tanya { max-width: 720px; margin: 0 auto; }
+    .tanya details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px; }
+    .tanya summary { cursor: pointer; padding: 15px 18px; font-weight: 700; }
+    .tanya summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+    .tanya p { padding: 0 18px 16px; font-size: 15px; }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 28px; }
+      .merek { justify-content: center; text-align: left; }
+      .hero h1 { font-size: 32px; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .aksi { justify-content: center; }
+      .aksi { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .tombol-web {
+      display: inline-block; padding: 11px 26px; border-radius: 999px; text-decoration: none;
+      border: 2px solid var(--brown); color: var(--brown); font-weight: 700;
+      transition: background .2s ease, color .2s ease;
+    }
+    .tombol-web:hover { background: var(--brown); color: #FFF; }
+    .pop .coba {
+      display: inline-block; margin-top: 10px; padding: 9px 22px; border-radius: 999px;
+      background: #FFF; color: var(--text); font-weight: 700; font-size: 14px;
+      text-decoration: none; pointer-events: auto;
+    }
+    .hp-bingkai { width: 220px; }
+      .langkah { grid-template-columns: 1fr; }
+    }
+
+    .video {
+      position: relative; aspect-ratio: 16 / 9; max-width: 760px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; color: var(--text-soft); font-size: 14px;
+    }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    .about { text-align: center; max-width: 680px; margin: 0 auto 26px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .card {
+      display: flex; flex-direction: column; gap: 6px; text-align: left;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .card strong { color: var(--brown); font-size: 16px; }
+    .card span { color: var(--text-soft); font-size: 14px; }
+    .card .lihat { margin-top: auto; padding-top: 6px; color: var(--text); font-weight: 700; font-size: 13px; }
+
+    .tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 18px; }
+    .tabs button {
+      padding: 8px 24px; border-radius: 999px; font-weight: 700;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .tabs button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #FFF; }
+
+    .strip {
+      display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: 8px 4px 16px; scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+    }
+    .strip figure { flex: 0 0 auto; width: 240px; scroll-snap-align: start; }
+    .strip.lebar figure { width: 340px; }
+    .shot {
+      display: block; width: 100%; padding: 6px; border-radius: 20px;
+      background: var(--surface); border: 1px solid var(--border); cursor: zoom-in;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .shot img { display: block; width: 100%; height: auto; border-radius: 14px; }
+    .strip.hp .shot img { aspect-ratio: 720 / 1600; }
+    .strip.lebar .shot img { aspect-ratio: 1042 / 1600; }
+    figcaption { text-align: center; font-size: 14px; font-weight: 600; margin-top: 10px; }
+    .nav { display: flex; justify-content: center; gap: 10px; }
+    .nav button {
+      width: 44px; height: 44px; border-radius: 50%; font-size: 20px; line-height: 1;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+
+    @media (hover: hover) {
+      .card:hover, .shot:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(80, 45, 15, .14); }
+      .card:hover { border-color: var(--orange); }
+    }
+
+    dialog {
+      border: 0; padding: 0; background: transparent; color: #FFF;
+      width: 100vw; height: 100vh; height: 100dvh; max-width: 100vw; max-height: 100dvh;
+    }
+    dialog[open] { display: flex; align-items: center; justify-content: center; }
+    dialog::backdrop { background: rgba(24, 20, 18, .96); }
+    .pop { text-align: center; pointer-events: none; }
+    .pop img {
+      display: block; margin: 0 auto; border-radius: 16px; pointer-events: auto;
+      max-width: calc(100vw - 32px); max-height: calc(100vh - 190px); max-height: calc(100dvh - 190px);
+      transform-origin: center;
+    }
+    .pop p { color: #FFF; font-weight: 600; margin-top: 12px; }
+    .pop small { opacity: .75; font-weight: 400; margin-left: 8px; }
+    dialog button {
+      position: fixed; width: 46px; height: 46px; border-radius: 50%; border: 0;
+      background: rgba(255, 255, 255, .92); color: #1F2437; font-size: 22px; line-height: 1;
+    }
+    #tutup { top: 16px; right: 16px; }
+    #sebelum { left: 16px; top: calc(50% - 23px); }
+    #sesudah { right: 16px; top: calc(50% - 23px); }
+    @media (max-width: 620px) {
+      .strip figure { width: 200px; }
+      .strip.lebar figure { width: 260px; }
+      #sebelum, #sesudah { top: auto; bottom: 14px; }
+    }
+
+    /* muncul pelan sekali saja, hanya kalau JavaScript aktif */
+    .anim .muncul { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .anim .muncul.tampil { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+
+    footer { border-top: 1px solid var(--border); text-align: center; padding: 28px 20px 40px; font-size: 14px; }
+    footer p + p { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="merek">
+          <img class="icon" src="assets/icon.png" alt="" />
+          <div><b>MAMPIR</b><span>Makan, Ampir, Pilih, dan Rekomendasi</span></div>
+        </div>
+        <h1>Tempat makan dan nongkrong yang pas di kantong</h1>
+        <p>Pilih wilayah dan budget, lalu MAMPIR bantu carikan cafe dan tempat nongkrong di Purwokerto dan sekitarnya.</p>
+        <div class="aksi">
+          <a class="tombol-web" href="https://amikom-mampir.netlify.app/" target="_blank" rel="noopener">Coba versi web</a>
+          <span class="badge">Segera hadir di Google Play</span>
+        </div>
+      </div>
+      <div class="hp-bingkai">
+        <img src="assets/hp-3.jpg" alt="Beranda aplikasi MAMPIR" width="720" height="1600" />
+      </div>
+    </section>
+
+    <section class="muncul" id="bagian-video" aria-labelledby="judul-video" hidden>
+      <h2 id="judul-video">Lihat MAMPIR</h2>
+      <div class="video" id="video"></div>
+    </section>
+
+    <section class="muncul" aria-labelledby="judul-tentang">
+      <h2 id="judul-tentang">Tentang MAMPIR</h2>
+      <p class="about">MAMPIR adalah aplikasi panduan tempat kuliner, cafe, dan tempat nongkrong di Kota Purwokerto dan sekitarnya, termasuk Baturraden dan Sokaraja. Pilih wilayah, budget, dan seleramu, lalu MAMPIR bantu carikan tempat yang cocok.</p>
+      <div class="grid">
+        <button type="button" class="card" data-buka="hp-4"><strong>Sesuai budget</strong><span>Rekomendasi disesuaikan dengan batas budget dan fasilitas yang kamu cari.</span><span class="lihat">Lihat tampilannya →</span></button>
+        <button type="button" class="card" data-buka="hp-6"><strong>Tempat terdekat</strong><span>Lihat tempat di sekitar lokasimu lengkap dengan perkiraan jaraknya.</span><span class="lihat">Lihat tampilannya →</span></button>
+        <button type="button" class="card" data-buka="hp-7"><strong>Peta dan rute</strong><span>Lihat posisi tempat di peta dan lanjutkan navigasi lewat Google Maps.</span><span class="lihat">Lihat tampilannya →</span></button>
+        <button type="button" class="card" data-buka="hp-8"><strong>Cari dan simpan</strong><span>Cari tempat, lalu simpan favoritmu supaya gampang dibuka lagi.</span><span class="lihat">Lihat tampilannya →</span></button>
+      </div>
+    </section>
+
+    <section class="muncul" aria-labelledby="judul-cara">
+      <h2 id="judul-cara">Cara Pakai</h2>
+      <ol class="langkah">
+        <li>
+          <h3>Pilih wilayah</h3>
+          <p>Tentukan daerah yang mau kamu jelajahi.</p>
+          <button type="button" data-buka="hp-2" aria-label="Perbesar tampilan pilih wilayah"><img src="assets/hp-2.jpg" alt="Layar pilih wilayah" loading="lazy" /></button>
+        </li>
+        <li>
+          <h3>Atur budget</h3>
+          <p>Pasang batas harga sesuai isi dompet.</p>
+          <button type="button" data-buka="hp-4" aria-label="Perbesar tampilan filter anggaran"><img src="assets/hp-4.jpg" alt="Layar filter anggaran" loading="lazy" /></button>
+        </li>
+        <li>
+          <h3>Temukan dan berangkat</h3>
+          <p>Pilih tempat terdekat, lalu buka petunjuk arah.</p>
+          <button type="button" data-buka="hp-6" aria-label="Perbesar tampilan tempat terdekat"><img src="assets/hp-6.jpg" alt="Layar tempat terdekat di peta" loading="lazy" /></button>
+        </li>
+      </ol>
+    </section>
+
+    <section class="muncul" aria-labelledby="judul-tampilan">
+      <h2 id="judul-tampilan">Tampilan Aplikasi</h2>
+      <div class="tabs">
+        <button type="button" data-tab="hp" aria-pressed="true">HP</button>
+        <button type="button" data-tab="tablet" aria-pressed="false">Tablet</button>
+      </div>
+
+      <div class="strip hp" id="galeri-hp">
+        <figure><button type="button" class="shot" id="hp-1"><img src="assets/hp-1.jpg" alt="Halaman pembuka di HP" loading="lazy" /></button><figcaption>Halaman pembuka</figcaption></figure>
+        <figure><button type="button" class="shot" id="hp-2"><img src="assets/hp-2.jpg" alt="Pilih wilayah di HP" loading="lazy" /></button><figcaption>Pilih wilayahmu</figcaption></figure>
+        <figure><button type="button" class="shot" id="hp-3"><img src="assets/hp-3.jpg" alt="Beranda di HP" loading="lazy" /></button><figcaption>Rekomendasi di beranda</figcaption></figure>
+        <figure><button type="button" class="shot" id="hp-4"><img src="assets/hp-4.jpg" alt="Filter anggaran di HP" loading="lazy" /></button><figcaption>Atur batas budget</figcaption></figure>
+        <figure><button type="button" class="shot" id="hp-5"><img src="assets/hp-5.jpg" alt="Filter jarak di HP" loading="lazy" /></button><figcaption>Pilih jarak terdekat</figcaption></figure>
+        <figure><button type="button" class="shot" id="hp-6"><img src="assets/hp-6.jpg" alt="Tempat terdekat di peta di HP" loading="lazy" /></button><figcaption>Cari tempat terdekat</figcaption></figure>
+        <figure><button type="button" class="shot" id="hp-7"><img src="assets/hp-7.jpg" alt="Detail tempat di HP" loading="lazy" /></button><figcaption>Detail tempat dan peta</figcaption></figure>
+        <figure><button type="button" class="shot" id="hp-8"><img src="assets/hp-8.jpg" alt="Favorit di HP" loading="lazy" /></button><figcaption>Simpan favorit</figcaption></figure>
+      </div>
+
+      <div class="strip lebar" id="galeri-tablet" hidden>
+        <figure><button type="button" class="shot" id="tablet-1"><img src="assets/tablet-1.jpg" alt="Halaman pembuka di tablet" loading="lazy" /></button><figcaption>Halaman pembuka</figcaption></figure>
+        <figure><button type="button" class="shot" id="tablet-2"><img src="assets/tablet-2.jpg" alt="Pilih wilayah di tablet" loading="lazy" /></button><figcaption>Pilih wilayahmu</figcaption></figure>
+        <figure><button type="button" class="shot" id="tablet-3"><img src="assets/tablet-3.jpg" alt="Beranda di tablet" loading="lazy" /></button><figcaption>Rekomendasi di beranda</figcaption></figure>
+        <figure><button type="button" class="shot" id="tablet-4"><img src="assets/tablet-4.jpg" alt="Hasil pencarian di tablet" loading="lazy" /></button><figcaption>Hasil pencarian</figcaption></figure>
+        <figure><button type="button" class="shot" id="tablet-5"><img src="assets/tablet-5.jpg" alt="Filter anggaran di tablet" loading="lazy" /></button><figcaption>Atur batas budget</figcaption></figure>
+        <figure><button type="button" class="shot" id="tablet-6"><img src="assets/tablet-6.jpg" alt="Tempat terdekat di peta di tablet" loading="lazy" /></button><figcaption>Cari tempat terdekat</figcaption></figure>
+        <figure><button type="button" class="shot" id="tablet-7"><img src="assets/tablet-7.jpg" alt="Detail tempat di tablet" loading="lazy" /></button><figcaption>Detail tempat dan peta</figcaption></figure>
+        <figure><button type="button" class="shot" id="tablet-8"><img src="assets/tablet-8.jpg" alt="Favorit di tablet" loading="lazy" /></button><figcaption>Simpan favorit</figcaption></figure>
+      </div>
+
+      <div class="nav">
+        <button type="button" data-geser="-1" aria-label="Geser ke kiri">‹</button>
+        <button type="button" data-geser="1" aria-label="Geser ke kanan">›</button>
+      </div>
+    </section>
+    <section class="muncul" aria-labelledby="judul-wilayah">
+      <h2 id="judul-wilayah">Wilayah yang Dicakup</h2>
+      <ul class="wilayah">
+        <li>Purwokerto Kota</li>
+        <li>Purwokerto Utara</li>
+        <li>Purwokerto Timur</li>
+        <li>Purwokerto Barat</li>
+        <li>Purwokerto Selatan</li>
+        <li>Baturraden</li>
+        <li>Sokaraja</li>
+      </ul>
+    </section>
+
+    <section class="muncul" aria-labelledby="judul-tanya">
+      <h2 id="judul-tanya">Tanya Jawab</h2>
+      <div class="tanya">
+        <details>
+          <summary>Apakah harus punya akun?</summary>
+          <p>Tidak harus. Di halaman masuk ada pilihan masuk sementara sebagai Tamu. Kamu juga bisa mendaftar dengan email atau masuk dengan Google.</p>
+        </details>
+        <details>
+          <summary>Lokasi saya dipakai untuk apa?</summary>
+          <p>Untuk mencari tempat terdekat, menghitung jarak, dan menampilkan rute. Izin lokasi bisa ditolak atau dicabut kapan saja, tetapi sebagian fitur jadi kurang akurat.</p>
+        </details>
+        <details>
+          <summary>Bagaimana cara menghapus akun?</summary>
+          <p>Kirim email ke <a href="mailto:mampiraplikasi@gmail.com">mampiraplikasi@gmail.com</a> dengan subjek "Hapus Akun MAMPIR" dari alamat email yang terdaftar. Selengkapnya di <a href="privacy.html#hapus">Kebijakan Privasi</a>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="popup" aria-label="Screenshot diperbesar">
+    <button type="button" id="tutup" aria-label="Tutup">×</button>
+    <button type="button" id="sebelum" aria-label="Gambar sebelumnya">‹</button>
+    <div class="pop">
+      <img id="pop-gambar" src="assets/hp-1.jpg" alt="" />
+      <p><span id="pop-teks"></span><small id="pop-nomor"></small></p>
+      <a class="coba" href="https://amikom-mampir.netlify.app/" target="_blank" rel="noopener">Coba di versi web →</a>
+    </div>
+    <button type="button" id="sesudah" aria-label="Gambar berikutnya">›</button>
+  </dialog>
+
+  <footer>
+    <p>Kontak: <a href="mailto:mampiraplikasi@gmail.com">mampiraplikasi@gmail.com</a></p>
+    <p><a href="privacy.html">Kebijakan Privasi</a></p>
+    <p>&copy; 2026 MAMPIR Purwokerto</p>
+  </footer>
+
+  <script>
+    // Tempel link video di antara tanda kutip, contoh: https://youtu.be/XXXXXXXXXXX
+    var LINK_YOUTUBE = 'https://youtu.be/893Mn9oQ2xw';
+
+    var cocok = LINK_YOUTUBE.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/);
+    if (cocok) {
+      var bingkai = document.createElement('iframe');
+      bingkai.src = 'https://www.youtube-nocookie.com/embed/' + cocok[1];
+      bingkai.title = 'Video promosi MAMPIR';
+      bingkai.allow = 'encrypted-media; picture-in-picture; fullscreen';
+      bingkai.referrerPolicy = 'strict-origin-when-cross-origin';
+      document.getElementById('video').appendChild(bingkai);
+      document.getElementById('bagian-video').hidden = false;
+    }
+
+    var tanpaGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Tombol HP | Tablet dan tombol geser
+    function galeriAktif() { return document.querySelector('.strip:not([hidden])'); }
+
+    document.querySelectorAll('[data-tab]').forEach(function (tombol) {
+      tombol.addEventListener('click', function () {
+        document.querySelectorAll('[data-tab]').forEach(function (t) {
+          t.setAttribute('aria-pressed', String(t === tombol));
+        });
+        document.querySelectorAll('.strip').forEach(function (s) {
+          s.hidden = s.id !== 'galeri-' + tombol.dataset.tab;
+        });
+      });
+    });
+
+    document.querySelectorAll('[data-geser]').forEach(function (tombol) {
+      tombol.addEventListener('click', function () {
+        var galeri = galeriAktif();
+        galeri.scrollBy({
+          left: Number(tombol.dataset.geser) * galeri.clientWidth * 0.8,
+          behavior: tanpaGerak ? 'auto' : 'smooth'
+        });
+      });
+    });
+
+    // Popup perbesar
+    var popup = document.getElementById('popup');
+    var gambar = document.getElementById('pop-gambar');
+    var daftar = [];
+    var posisi = 0;
+
+    function tampilkan(i) {
+      posisi = (i + daftar.length) % daftar.length;
+      var shot = daftar[posisi];
+      var kecil = shot.querySelector('img');
+      gambar.src = kecil.getAttribute('src');
+      gambar.alt = kecil.alt;
+      document.getElementById('pop-teks').textContent = shot.parentNode.querySelector('figcaption').textContent;
+      document.getElementById('pop-nomor').textContent = (posisi + 1) + ' / ' + daftar.length;
+    }
+
+    function buka(shot, asal) {
+      daftar = Array.prototype.slice.call(shot.closest('.strip').querySelectorAll('.shot'));
+      tampilkan(daftar.indexOf(shot));
+      popup.showModal();
+      if (tanpaGerak || !gambar.animate) return;
+
+      // gambar membesar dari tempat yang diklik
+      var dari = asal.getBoundingClientRect();
+      gambar.decode().then(function () {
+        var ke = gambar.getBoundingClientRect();
+        var skala = Math.min(dari.width / ke.width, 1);
+        var x = (dari.left + dari.width / 2) - (ke.left + ke.width / 2);
+        var y = (dari.top + dari.height / 2) - (ke.top + ke.height / 2);
+        gambar.animate(
+          [{ transform: 'translate(' + x + 'px,' + y + 'px) scale(' + skala + ')', opacity: 0.4 },
+           { transform: 'none', opacity: 1 }],
+          { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' }
+        );
+      }).catch(function () {});
+    }
+
+    document.querySelectorAll('.shot').forEach(function (shot) {
+      shot.addEventListener('click', function () { buka(shot, shot); });
+    });
+    document.querySelectorAll('[data-buka]').forEach(function (kartu) {
+      kartu.addEventListener('click', function () { buka(document.getElementById(kartu.dataset.buka), kartu); });
+    });
+
+    document.getElementById('tutup').addEventListener('click', function () { popup.close(); });
+    document.getElementById('sebelum').addEventListener('click', function () { tampilkan(posisi - 1); });
+    document.getElementById('sesudah').addEventListener('click', function () { tampilkan(posisi + 1); });
+    popup.addEventListener('click', function (e) { if (e.target === popup) popup.close(); });
+    popup.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') tampilkan(posisi - 1);
+      if (e.key === 'ArrowRight') tampilkan(posisi + 1);
+    });
+
+    // geser jari di HP
+    var mulaiX = null;
+    popup.addEventListener('touchstart', function (e) { mulaiX = e.changedTouches[0].clientX; }, { passive: true });
+    popup.addEventListener('touchend', function (e) {
+      if (mulaiX === null) return;
+      var jarak = e.changedTouches[0].clientX - mulaiX;
+      if (Math.abs(jarak) > 50) tampilkan(posisi + (jarak < 0 ? 1 : -1));
+      mulaiX = null;
+    });
+
+    // bagian halaman muncul pelan saat digulir
+    if (!tanpaGerak && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('anim');
+      var pengamat = new IntersectionObserver(function (daftarMasuk) {
+        daftarMasuk.forEach(function (m) {
+          if (m.isIntersecting) { m.target.classList.add('tampil'); pengamat.unobserve(m.target); }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.muncul').forEach(function (el) { pengamat.observe(el); });
+    }
+  </script>
+</body>
+</html>

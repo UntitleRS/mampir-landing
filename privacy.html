@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kebijakan Privasi — MAMPIR</title>
+  <meta name="description" content="Kebijakan Privasi aplikasi dan website MAMPIR: data yang diproses, tujuan penggunaan, pihak ketiga, dan hak pengguna." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #FBF3E4;
+      --card: #FFFCF6;
+      --border: #EBD9BB;
+      --gold: #FFD08A;
+      --orange: #E98A2E;
+      --text: #1F2437;
+      --text-soft: #5A5564;
+      --link: #9C4A1F;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 24px 16px 48px;
+    }
+    main { max-width: 760px; margin: 0 auto; }
+    header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    header img { width: 52px; height: 52px; border-radius: 14px; object-fit: cover; }
+    .brand { font-weight: 800; font-size: 20px; letter-spacing: 1px; }
+    .tagline { color: var(--text-soft); font-size: 13px; }
+    h1 { font-size: 30px; line-height: 1.25; margin-bottom: 6px; }
+    .updated { color: var(--text-soft); font-size: 14px; margin-bottom: 24px; }
+    section, nav {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+    h2 { font-size: 19px; color: var(--link); margin-bottom: 10px; }
+    h3 { font-size: 15px; margin: 16px 0 6px; }
+    p, li { color: var(--text-soft); font-size: 15px; }
+    p + p { margin-top: 10px; }
+    ul, ol { padding-left: 20px; margin-top: 6px; }
+    li { margin-bottom: 4px; }
+    strong { color: var(--text); }
+    a { color: var(--link); overflow-wrap: anywhere; }
+    a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 480px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { color: var(--text); }
+    td { color: var(--text-soft); }
+    footer { text-align: center; color: var(--text-soft); font-size: 13px; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="assets/icon.png" alt="Logo MAMPIR" />
+      <div>
+        <div class="brand">MAMPIR</div>
+        <div class="tagline">Makan, Ampir, Pilih, dan Rekomendasi</div>
+      </div>
+    </header>
+
+    <h1>Kebijakan Privasi</h1>
+    <p class="updated">Berlaku sejak 24 Desember 2026</p>
+
+    <section>
+      <p><strong>MAMPIR</strong> adalah aplikasi dan website untuk mencari rekomendasi tempat makan dan nongkrong di Purwokerto dan sekitarnya. Kebijakan Privasi ini menjelaskan data apa yang kami proses saat Anda memakai aplikasi mobile MAMPIR dan MAMPIR Web, untuk apa data itu dipakai, kepada siapa data dikirim, dan apa saja hak Anda.</p>
+      <p>Dengan memakai MAMPIR, Anda menyatakan telah membaca kebijakan ini.</p>
+    </section>
+
+    <nav aria-label="Daftar isi">
+      <h2>Daftar Isi</h2>
+      <ol>
+        <li><a href="#data">Data yang kami proses</a></li>
+        <li><a href="#tujuan">Tujuan penggunaan data</a></li>
+        <li><a href="#dasar">Dasar pemrosesan data</a></li>
+        <li><a href="#lokasi">Data lokasi</a></li>
+        <li><a href="#pihak-ketiga">Layanan pihak ketiga</a></li>
+        <li><a href="#simpan">Penyimpanan dan keamanan</a></li>
+        <li><a href="#hak">Hak Anda</a></li>
+        <li><a href="#hapus">Menghapus akun dan data</a></li>
+        <li><a href="#anak">Data anak</a></li>
+        <li><a href="#perubahan">Perubahan kebijakan</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ol>
+    </nav>
+
+    <section id="data">
+      <h2>1. Data yang Kami Proses</h2>
+
+      <h3>a. Data akun (jika Anda mendaftar atau masuk)</h3>
+      <ul>
+        <li>Nama dan alamat email.</li>
+        <li>Kata sandi, yang diproses oleh layanan autentikasi Supabase.</li>
+        <li>Jika masuk dengan Google (aplikasi mobile): data profil dasar yang diberikan Google, seperti nama dan email.</li>
+      </ul>
+      <p>Anda juga dapat memakai MAMPIR sebagai <strong>Tamu</strong> tanpa memberikan nama atau email.</p>
+
+      <h3>b. Data lokasi</h3>
+      <ul>
+        <li>Lokasi perangkat (GPS), hanya jika Anda memberikan izin lokasi.</li>
+      </ul>
+
+      <h3>c. Ulasan</h3>
+      <ul>
+        <li>Nama yang Anda tuliskan, penilaian (rating), dan isi komentar.</li>
+        <li>Ulasan bersifat <strong>publik</strong> dan dapat dibaca pengguna lain. Jangan menuliskan informasi pribadi di dalam ulasan.</li>
+      </ul>
+
+      <h3>d. Data yang disimpan di perangkat Anda</h3>
+      <ul>
+        <li>Pilihan budget, wilayah, dan preferensi tempat.</li>
+        <li>Daftar favorit dan riwayat pencarian.</li>
+        <li>Riwayat tempat yang dilihat, notifikasi, dan pengingat agenda.</li>
+        <li>Pengaturan seperti tema dan bahasa.</li>
+        <li>Data sesi agar Anda tetap masuk.</li>
+      </ul>
+
+      <h3>e. Data kontak pemilik tempat</h3>
+      <p>MAMPIR dapat menampilkan nomor WhatsApp pemilik atau pengelola tempat, yang dimasukkan oleh admin MAMPIR, agar pengguna dapat menghubungi mereka. Pemilik tempat dapat meminta nomornya diubah atau dihapus melalui kontak di bagian bawah halaman ini.</p>
+    </section>
+
+    <section id="tujuan">
+      <h2>2. Tujuan Penggunaan Data</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Data</th><th>Dipakai untuk</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Data akun</td><td>Membuat akun, masuk, mengirim email konfirmasi, dan mengatur ulang kata sandi.</td></tr>
+            <tr><td>Lokasi</td><td>Mencari tempat terdekat, menghitung jarak, dan menampilkan rute.</td></tr>
+            <tr><td>Budget, wilayah, preferensi, riwayat</td><td>Memberikan rekomendasi yang sesuai dengan Anda.</td></tr>
+            <tr><td>Ulasan</td><td>Membantu pengguna lain menilai suatu tempat.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>MAMPIR saat ini tidak menampilkan iklan, tidak memproses pembayaran, dan tidak menjual data pribadi Anda.</p>
+    </section>
+
+    <section id="dasar">
+      <h2>3. Dasar Pemrosesan Data</h2>
+      <p>Sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi, kami memproses data pribadi berdasarkan hal berikut.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Pemrosesan</th><th>Dasar</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Membuat dan mengelola akun</td><td>Pemenuhan perjanjian, yaitu menyediakan layanan yang Anda minta.</td></tr>
+            <tr><td>Rekomendasi, favorit, dan riwayat pencarian</td><td>Pemenuhan perjanjian.</td></tr>
+            <tr><td>Data lokasi</td><td>Persetujuan Anda, melalui izin lokasi di perangkat atau browser.</td></tr>
+            <tr><td>Mengirim ulasan</td><td>Persetujuan Anda saat memilih mengirim ulasan.</td></tr>
+            <tr><td>Menjaga keamanan dan mencegah penyalahgunaan</td><td>Kepentingan yang sah.</td></tr>
+            <tr><td>Permintaan resmi dari pihak berwenang</td><td>Pemenuhan kewajiban hukum.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Persetujuan dapat ditarik kapan saja. Penarikan tidak membatalkan pemrosesan yang sudah dilakukan sebelumnya.</p>
+    </section>
+
+    <section id="lokasi">
+      <h2>4. Data Lokasi</h2>
+      <ul>
+        <li>Lokasi dipakai saat Anda menggunakan fitur tempat terdekat, peta, dan rute.</li>
+        <li>Aplikasi mobile tidak meminta izin lokasi di latar belakang.</li>
+        <li>Koordinat lokasi dapat dikirim ke penyedia peta, pencarian tempat, dan rute (lihat bagian 5) untuk menghasilkan hasil yang Anda minta.</li>
+        <li>MAMPIR tidak menyimpan riwayat lokasi Anda di server database MAMPIR.</li>
+        <li>Anda dapat menolak atau mencabut izin lokasi kapan saja melalui pengaturan perangkat atau browser. Sebagian fitur akan menjadi kurang akurat atau tidak dapat dipakai.</li>
+      </ul>
+    </section>
+
+    <section id="pihak-ketiga">
+      <h2>5. Layanan Pihak Ketiga</h2>
+      <p>Kami memakai layanan berikut. Saat terhubung, layanan tersebut dapat menerima data teknis seperti alamat IP serta jenis perangkat atau browser.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Layanan</th><th>Kegunaan</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="https://supabase.com/privacy" rel="noopener">Supabase</a></td><td>Autentikasi akun dan database (tempat dan ulasan).</td></tr>
+            <tr><td><a href="https://policies.google.com/privacy" rel="noopener">Google</a> (Places, Routes, Maps, Sign-In, Fonts)</td><td>Pencarian tempat, rute, peta, login Google, dan huruf tampilan website.</td></tr>
+            <tr><td><a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">OpenStreetMap</a> (termasuk Nominatim)</td><td>Peta di website dan pengubahan koordinat menjadi nama wilayah.</td></tr>
+            <tr><td><a href="https://project-osrm.org/" rel="noopener">OSRM</a></td><td>Perhitungan rute.</td></tr>
+            <tr><td><a href="https://policies.google.com/privacy" rel="noopener">YouTube</a></td><td>Video di halaman promosi.</td></tr>
+            <tr><td><a href="https://unsplash.com/privacy" rel="noopener">Unsplash</a> dan unpkg</td><td>Memuat foto dan pustaka peta.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Jika Anda memilih membuka Google Maps, WhatsApp, Google Calendar, atau membagikan tempat ke media sosial, Anda berpindah ke layanan tersebut dan berlaku kebijakan privasi mereka.</p>
+      <p>Server layanan pihak ketiga dapat berada di luar Indonesia.</p>
+    </section>
+
+    <section id="simpan">
+      <h2>6. Penyimpanan dan Keamanan</h2>
+      <ul>
+        <li>Data preferensi, favorit, dan riwayat tersimpan di perangkat atau browser Anda sampai Anda menghapusnya.</li>
+        <li>Data akun dan ulasan di server disimpan selama akun aktif atau sampai Anda meminta penghapusan.</li>
+        <li>Pengiriman data ke layanan di atas memakai koneksi terenkripsi (HTTPS).</li>
+      </ul>
+      <p>Kami berupaya menjaga keamanan data, tetapi tidak ada sistem yang sepenuhnya bebas risiko. Jika terjadi kebocoran data pribadi, kami akan memberitahukannya sesuai ketentuan yang berlaku.</p>
+    </section>
+
+    <section id="hak">
+      <h2>7. Hak Anda</h2>
+      <p>Sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi, Anda antara lain berhak untuk:</p>
+      <ul>
+        <li>mendapatkan informasi tentang pemrosesan data Anda;</li>
+        <li>mengakses dan meminta salinan data Anda;</li>
+        <li>memperbaiki data yang tidak akurat;</li>
+        <li>meminta penghapusan data;</li>
+        <li>menarik kembali persetujuan, misalnya mencabut izin lokasi;</li>
+        <li>mengajukan keberatan atau pembatasan pemrosesan.</li>
+      </ul>
+    </section>
+
+    <section id="hapus">
+      <h2>8. Menghapus Akun dan Data</h2>
+      <h3>Data di perangkat</h3>
+      <ul>
+        <li>Riwayat pencarian dapat dihapus langsung di MAMPIR.</li>
+        <li>Semua data lokal dapat dihapus dengan menghapus data aplikasi atau mencopot aplikasi, atau menghapus data situs di browser.</li>
+      </ul>
+      <h3>Akun dan data di server</h3>
+      <ol>
+        <li>Kirim email ke <a href="mailto:mampiraplikasi@gmail.com">mampiraplikasi@gmail.com</a> dengan subjek <strong>"Hapus Akun MAMPIR"</strong>.</li>
+        <li>Kirim dari alamat email yang terdaftar pada akun Anda, agar kami dapat memastikan kepemilikannya.</li>
+        <li>Akun beserta data profil dan ulasan yang terhubung akan dihapus paling lambat 30 hari setelah permintaan terverifikasi.</li>
+      </ol>
+      <p>Untuk ulasan yang dikirim tanpa akun, sebutkan nama tempat dan nama yang Anda pakai saat menulis ulasan.</p>
+    </section>
+
+    <section id="anak">
+      <h2>9. Data Anak</h2>
+      <p>MAMPIR tidak ditujukan untuk anak di bawah 13 tahun, dan kami tidak dengan sengaja mengumpulkan data pribadi mereka.</p>
+      <p>Pengguna berusia 13 tahun sampai belum genap 18 tahun harus mendapat persetujuan orang tua atau wali sebelum mendaftar dan memakai fitur yang memproses data pribadi.</p>
+      <p>Jika Anda orang tua atau wali dan mengetahui anak Anda memberikan data pribadi tanpa persetujuan, hubungi <a href="mailto:mampiraplikasi@gmail.com">mampiraplikasi@gmail.com</a>. Data tersebut akan kami hapus.</p>
+    </section>
+
+    <section id="perubahan">
+      <h2>10. Perubahan Kebijakan</h2>
+      <p>Kebijakan ini dapat diperbarui mengikuti perubahan fitur atau peraturan. Versi terbaru selalu tersedia di halaman ini beserta tanggal berlakunya.</p>
+    </section>
+
+    <section id="kontak">
+      <h2>11. Kontak</h2>
+      <p>Pertanyaan, keluhan, atau permintaan terkait data pribadi dapat disampaikan kepada:</p>
+      <p><strong>Pengelola MAMPIR Purwokerto</strong><br />
+      Email: <a href="mailto:mampiraplikasi@gmail.com">mampiraplikasi@gmail.com</a></p>
+    </section>
+
+    <footer>
+      <p><a href="index.html">Kembali ke halaman utama</a></p>
+      <p>&copy; 2026 MAMPIR Purwokerto</p>
+    </footer>
+  </main>
+</body>
+</html>
